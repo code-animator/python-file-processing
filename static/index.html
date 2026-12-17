@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merchant Inventory Ingestor</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Multi-Merchant Inventory Ingestor</h1>
+      <p class="subtitle">Native Python 3 + PostgreSQL (1-Read / 1-Write Transactional Upsert)</p>
+    </header>
+
+    <section class="card">
+      <div class="section-header">
+        <h2>1. Parallel Merchant Uploads</h2>
+        <button id="addRowBtn" type="button" class="btn secondary">+ Add Merchant</button>
+      </div>
+      <div id="uploadRows" class="upload-rows">
+        <div class="upload-row">
+          <input type="text" class="merchant-input" value="MERCHANT_A" placeholder="Merchant ID" />
+          <input type="file" class="file-input" accept=".csv,text/csv" />
+        </div>
+        <div class="upload-row">
+          <input type="text" class="merchant-input" value="MERCHANT_B" placeholder="Merchant ID" />
+          <input type="file" class="file-input" accept=".csv,text/csv" />
+        </div>
+      </div>
+      <div class="actions">
+        <button id="uploadAllBtn" type="button" class="btn primary">Upload All in Parallel</button>
+        <span id="globalStatus" class="status-text"></span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Ingestion Metrics &amp; Validation Report</h2>
+      <div id="resultsContainer" class="results-grid">
+        <p class="muted">Upload one or more CSV files to view throughput, DB timings, and failed rows.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. Verify Stored Inventory</h2>
+      <div class="lookup-bar">
+        <input id="lookupMerchantInput" type="text" value="MERCHANT_A" placeholder="Enter Merchant ID" />
+        <button id="lookupBtn" type="button" class="btn secondary">Fetch Inventory</button>
+      </div>
+      <div id="inventoryContainer">
+        <p class="muted">Select a merchant to inspect current database balances.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
